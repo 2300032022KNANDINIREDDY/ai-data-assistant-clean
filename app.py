@@ -17,7 +17,6 @@ if uploaded_file:
     if query:
         query_lower = query.lower()
 
-        # Check if value exists
         if "present" in query_lower:
             numbers = re.findall(r'\d+', query)
 
@@ -28,24 +27,12 @@ if uploaded_file:
                     break
 
             if found:
-                st.success("✅ Yes, value is present in dataset")
+                st.success("✅ Yes, value is present")
             else:
-                st.error("❌ Value not found")
+                st.error("❌ Not found")
 
-        # Show summary
-        elif "summary" in query_lower or "insight" in query_lower:
-            st.write("### 📊 Data Summary")
+        elif "summary" in query_lower:
             st.write(df.describe(include='all'))
 
-        # Show columns
-        elif "columns" in query_lower:
-            st.write("### 📌 Columns")
-            st.write(list(df.columns))
-
-        # Show averages
-        elif "average" in query_lower or "mean" in query_lower:
-            st.write("### 📉 Averages")
-            st.write(df.mean(numeric_only=True))
-
         else:
-            st.info("Try: 'Is 123 present?', 'Show summary', 'Columns', 'Average'")
+            st.info("Try: 'Is 123 present?' or 'Show summary'")
